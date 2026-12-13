@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawnlight Angler — a fishing game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" width="1280" height="720" aria-label="Dawnlight Angler fishing game"></canvas>
+
+<header id="hud">
+  <div class="hud-left">
+    <span id="game-title">🎣 Dawnlight Angler</span>
+    <span class="chip" id="hud-day">Day 1 · 06:24 · Dawn</span>
+  </div>
+  <div class="hud-right">
+    <span class="chip gold" id="hud-coins">25 coins</span>
+    <span class="chip" id="hud-caught">Caught: 0</span>
+    <span class="chip" id="hud-best">Best: —</span>
+    <span class="chip dim" id="hud-gear">Twig Rod · Garden Worm</span>
+    <button id="btn-log" class="hud-btn">📖 Log (L)</button>
+    <button id="btn-shop" class="hud-btn">🛒 Shop (B)</button>
+    <button id="btn-help" class="hud-btn">? Help (H)</button>
+    <button id="btn-mute" class="hud-btn">♪ (M)</button>
+  </div>
+</header>
+
+<aside id="quest-box">
+  <h3>Today's quests</h3>
+  <div id="quest-list"></div>
+</aside>
+
+<div id="spots-wrap">
+  <div id="spots"></div>
+  <p id="spot-note"></p>
+</div>
+
+<div id="prompt"></div>
+<div id="toast"></div>
+
+<div id="meters">
+  <div id="power-wrap" class="meter-wrap">
+    <div class="meter"><div id="power-fill"></div><div class="sweet-zone"></div></div>
+    <p id="power-label">Hold SPACE or mouse to charge the cast</p>
+  </div>
+  <div id="tension-wrap" class="meter-wrap">
+    <div class="meter tension"><div id="tension-zone"></div><div id="tension-needle"></div></div>
+    <div class="meter small"><div id="progress-fill"></div></div>
+    <div class="meter small strain"><div id="strain-fill"></div></div>
+    <p id="tension-label">Hold to reel · release to ease</p>
+  </div>
+</div>
+
+<p id="controls-hint">Mouse / ←→ aim · hold &amp; release SPACE or click to cast · press on the bite! · hold to reel, keep tension in the green · 1/2/3 spots · L log · B shop</p>
+
+<section id="log-panel" class="panel">
+  <h3>📖 Catch log</h3>
+  <p id="log-summary"></p>
+  <div id="log-entries"></div>
+  <h4>Species collection</h4>
+  <div id="collection-grid"></div>
+</section>
+
+<section id="shop-panel" class="panel">
+  <h3>🛒 Tackle shop</h3>
+  <p class="shop-intro">Coins from catches buy better gear. Rods widen the tension sweet spot, bait brings bites sooner, braided line forgives a hard run.</p>
+  <div id="shop-items"></div>
+</section>
+
+<section id="help-panel" class="panel">
+  <h3>How to fish</h3>
+  <ol>
+    <li><b>Aim</b> with the mouse or ← →. The ring shows where the bobber will land.</li>
+    <li><b>Hold</b> SPACE or the mouse to charge, <b>release</b> in the green to cast.</li>
+    <li>Watch the shadow under the bobber. Small dips are nibbles — wait for the big dip and the <b>!</b>, then <b>press</b> to strike.</li>
+    <li><b>Reel:</b> hold to wind in, release to ease off. Keep the needle in the green band. In the red the line strains and can snap; too slack and the fish shakes free.</li>
+    <li>Every catch pays coins, fills the log, and advances today's quests. Spend coins in the shop (B).</li>
+    <li>Species keep hours: perch at dawn, carp at midday, catfish and Old Mossback after dark. Spots matter too — try the Deep Drop at dusk.</li>
+    <li>The day runs 06:00–21:30. When the lanterns come on, the day is scored and a new one begins.</li>
+  </ol>
+  <p>Keys: SPACE cast / strike / reel · 1 2 3 spots · L log · B shop · H help · M mute · Enter confirm.</p>
+</section>
+
+<div id="catch-card" class="card">
+  <div id="catch-swatch"></div>
+  <p class="card-kicker">You caught a</p>
+  <h2 id="catch-name">Sunperch</h2>
+  <p id="catch-latin">Perca aurora</p>
+  <span id="catch-rarity" class="rarity common">COMMON</span>
+  <p id="catch-stats"></p>
+  <p id="catch-blurb"></p>
+  <p id="catch-count"></p>
+  <button id="catch-keep">Into the log ✓ (Enter)</button>
+</div>
+
+<div id="day-card" class="card">
+  <p class="card-kicker">The lanterns are lit</p>
+  <h2 id="day-title">Day 1 at the lake</h2>
+  <div id="day-stats"></div>
+  <div id="day-quests"></div>
+  <button id="day-next">Begin the next day →</button>
+</div>
+
+<div id="title-card" class="card show">
+  <p class="card-kicker">A quiet lake, a bent twig rod, and Old Mossback somewhere below</p>
+  <h2>🎣 Dawnlight Angler</h2>
+  <p class="title-blurb">Cast at dawn, read the bite, and fight the line through the green. Seven species keep their own hours across three spots — perch in the reeds, pike under the pier posts, and a legendary sturgeon in the deep dark. Sell each catch, finish the day's quests, and gear up from twig to moonlit silver.</p>
+  <p class="title-controls">Mouse / ←→ aim · hold &amp; release to cast · press on the <b>!</b> · hold to reel, ride the green · L log · B shop</p>
+  <button id="title-start">Start fishing →</button>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
